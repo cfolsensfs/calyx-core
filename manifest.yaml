@@ -111,6 +111,7 @@ optional:
     - CHANGELOG.md
   examples:
     - examples/sample-reasoning-log.md
-    - examples/calyx-flow-demo.canvas.tsx
+    - canvases/calyx-flow-demo.canvas.tsx
+    - canvases/README.md
     - examples/demo-walkthrough/README.md
     - examples/demo-walkthrough/video-generation-prompt.txt

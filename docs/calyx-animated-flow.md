@@ -4,7 +4,7 @@ Use this page to produce a **60–90 second animated explainer**: install → ca
 
 **Fixture files** (same Redis example throughout): [`examples/demo-walkthrough/`](../examples/demo-walkthrough/).
 
-**Interactive canvas:** [`examples/calyx-flow-demo.canvas.tsx`](../examples/calyx-flow-demo.canvas.tsx) — open in Cursor via **View → Open Canvas** or the canvas card after an agent references it.
+**Interactive canvas:** [`canvases/calyx-flow-demo.canvas.tsx`](../canvases/calyx-flow-demo.canvas.tsx) — must live under `canvases/` for **Open Canvas**. Use **Editor view** → **Open Canvas**, or open the file from the explorer.
 
 ---
 

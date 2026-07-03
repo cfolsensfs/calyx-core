@@ -2,7 +2,7 @@
 
 **Purpose:** One coherent story for live demos, slide decks, and animated explainers. Read files **in order** (1 → 8), then optionally run the commands in section 9.
 
-**Production:** Paste [`video-generation-prompt.txt`](video-generation-prompt.txt) into [Knowlify](https://knowlify.com), or open **[`examples/calyx-flow-demo.canvas.tsx`](../calyx-flow-demo.canvas.tsx)** in Cursor (View → Open Canvas) for an interactive walkthrough.
+**Production:** Paste [`video-generation-prompt.txt`](video-generation-prompt.txt) into [Knowlify](https://knowlify.com), or open **`canvases/calyx-flow-demo.canvas.tsx`** in Cursor (**Editor view** → **Open Canvas**) for an interactive walkthrough.
 
 ---
 

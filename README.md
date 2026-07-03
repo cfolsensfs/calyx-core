@@ -54,7 +54,7 @@ The lasting power is local first: teams keep their “why,” reuse it, and impr
 | **Impact telemetry (reference)** | **`docs/impact-telemetry.md`** — optional metrics, release-boundary audits, ROI estimates; no dedicated runner in this repo |
 | **Scope: governance vs deferred metrics** | **`docs/decisions/ADR-0001-governance-feedback-and-deferred-telemetry.md`** — what ships in `tooling/` vs **parked** continuous impact/scoring |
 | **Cursor-first showcase (partner brief)** | **`docs/cursor-first-showcase.md`** — architecture, touchpoints, and demo flow for Cursor-native Calyx |
-| **Animated flow (production guide)** | **`docs/calyx-animated-flow.md`** + **`examples/demo-walkthrough/`** + **`examples/calyx-flow-demo.canvas.tsx`** (interactive) |
+| **Animated flow (production guide)** | **`docs/calyx-animated-flow.md`** + **`examples/demo-walkthrough/`** + **`canvases/calyx-flow-demo.canvas.tsx`** (interactive) |
 
 **Start here for a new repo:** [docs/new-project.md](docs/new-project.md), then use the commands in **New app repo** below.
 
