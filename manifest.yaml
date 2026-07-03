@@ -103,6 +103,7 @@ optional:
     - docs/feedback-loop.md
     - docs/adr-adoption-checklist.md
     - docs/cursor-first-showcase.md
+    - docs/calyx-animated-flow.md
     - docs/calyx-status-report.md
     - docs/experiments-and-future.md
     - docs/impact-telemetry.md
@@ -110,3 +111,5 @@ optional:
     - CHANGELOG.md
   examples:
     - examples/sample-reasoning-log.md
+    - examples/demo-walkthrough/README.md
+    - examples/demo-walkthrough/video-generation-prompt.txt
