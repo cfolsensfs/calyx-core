@@ -81,6 +81,22 @@ The lasting power is local first: teams keep their “why,” reuse it, and impr
 
 This repository includes **`.cursorrules`** so agents follow Calyx when working only in `calyx-core`.
 
+## Cursor workspace (this repo)
+
+After **clone** or **moving the folder**, bootstrap capture for working in calyx-core itself (no `.calyx/core` submodule):
+
+```bash
+bash tooling/calyx-setup-core-workspace.sh
+```
+
+Then **restart Cursor** and verify:
+
+```bash
+bash tooling/calyx-verify-core-workspace.sh
+```
+
+This installs **git post-commit** inbox stubs, **`.cursor/hooks.json`** → **`local/chat-log/`**, and a maintainer **`.calyx/`** layer for reasoning and ADRs. Consumer projects use **`bash .calyx/core/tooling/calyx-setup-capture.sh`** instead.
+
 ## New app repo (Cursor + Calyx + layout)
 
 Full detail: **[docs/new-project.md](docs/new-project.md)**.

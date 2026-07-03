@@ -48,6 +48,9 @@ bundle:
     - tooling/calyx-status-report.py
     - tooling/scaffold-cursor-app.sh
     - tooling/create-sfs-workspace.sh
+    - tooling/install-calyx-core-git-hooks.sh
+    - tooling/calyx-setup-core-workspace.sh
+    - tooling/calyx-verify-core-workspace.sh
 
 # App scaffold (optional): copy bundle for new repos — see tooling/scaffold-cursor-app.sh
 app_scaffold_templates:
