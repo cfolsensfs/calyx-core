@@ -54,6 +54,7 @@ The lasting power is local first: teams keep their “why,” reuse it, and impr
 | **Impact telemetry (reference)** | **`docs/impact-telemetry.md`** — optional metrics, release-boundary audits, ROI estimates; no dedicated runner in this repo |
 | **Scope: governance vs deferred metrics** | **`docs/decisions/ADR-0001-governance-feedback-and-deferred-telemetry.md`** — what ships in `tooling/` vs **parked** continuous impact/scoring |
 | **Cursor-first showcase (partner brief)** | **`docs/cursor-first-showcase.md`** — architecture, touchpoints, and demo flow for Cursor-native Calyx |
+| **Animated flow (production guide)** | **`docs/calyx-animated-flow.md`** + **`examples/demo-walkthrough/`** + **`canvases/calyx-flow-demo.canvas.tsx`** (interactive) |
 
 **Start here for a new repo:** [docs/new-project.md](docs/new-project.md), then use the commands in **New app repo** below.
 
@@ -65,7 +66,7 @@ The lasting power is local first: teams keep their “why,” reuse it, and impr
 | `prompts/` | Specialist agent system prompts (10th Man, Librarian, Broker) |
 | `taxonomy/` | Master tag vocabulary (`master-tags.yaml`) |
 | `templates/` | **Canonical** reasoning log and ADR shapes; **import runbook** (`distill-external-to-calyx.md`) for Slack/email → Calyx |
-| `examples/` | Illustrative artifacts (not production data) |
+| `examples/` | Illustrative artifacts (not production data); **`demo-walkthrough/`** for animated/live demos |
 | `tooling/` | Lean scripts: **project creation** (`scaffold-cursor-app.sh`, `create-sfs-workspace.sh`), Ollama, closeout, **EOW governance** (`calyx-eow-governance.sh`), **feedback loop** (`calyx-feedback-loop.sh`), **status report** (`calyx-status-report.sh`) |
 | `docs/` | **`philosophy.md`**, **`why-calyx-now.md`**, **`first-run.md`**, **`releasing.md`**, **`new-project.md`**, **`ux-flow.md`**, **`workflow.md`**, **`glossary.md`**, **`org-and-projects.md`**, **`automation.md`**, **`eow-governance.md`**, **`feedback-loop.md`**, **`calyx-status-report.md`**, **`adr-adoption-checklist.md`**, **`cursor-first-showcase.md`**, **`experiments-and-future.md`**, **`impact-telemetry.md`**, **`decisions/`** (e.g. **ADR-0001**) |
 | `manifest.yaml` | Machine-readable index for sync automation |
@@ -80,6 +81,22 @@ The lasting power is local first: teams keep their “why,” reuse it, and impr
 5. Changes to **generic** behavior start in **calyx-core**; agency-only changes live in **org**; engagement-specific work stays in the **project** repo.
 
 This repository includes **`.cursorrules`** so agents follow Calyx when working only in `calyx-core`.
+
+## Cursor workspace (this repo)
+
+After **clone** or **moving the folder**, bootstrap capture for working in calyx-core itself (no `.calyx/core` submodule):
+
+```bash
+bash tooling/calyx-setup-core-workspace.sh
+```
+
+Then **restart Cursor** and verify:
+
+```bash
+bash tooling/calyx-verify-core-workspace.sh
+```
+
+This installs **git post-commit** inbox stubs, **`.cursor/hooks.json`** → **`local/chat-log/`**, and a maintainer **`.calyx/`** layer for reasoning and ADRs. Consumer projects use **`bash .calyx/core/tooling/calyx-setup-capture.sh`** instead.
 
 ## New app repo (Cursor + Calyx + layout)
 
