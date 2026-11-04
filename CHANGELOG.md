@@ -2,6 +2,32 @@
 
 All notable changes to this bundle are documented here. The **Git tag** (e.g. **`v1.1.0`**) is what consumer repos should pin in `.calyx/core`. The **`manifest.yaml` -> `version`** field is a monotonic bundle index for drift tooling and may differ from the tag.
 
+## v1.2.0 — 2026-11-04
+
+**Recommended pin for new projects.** Replaces **v1.1.0** (2026-05-02). Bundle index **1.7.8** in `manifest.yaml`. Constitution **v1** and the `.calyx/` mounts are unchanged.
+
+Memory now outlives the product branch. **`calyx/record`** holds `.calyx/reasoning/` (except `inbox/`), `.calyx/decisions/`, and `.calyx/taxonomy/local-tags.yaml`. The copy runs on commit and on Cursor stop without checking that branch out. New filenames union. A conflicting edit to an existing ADR stays put and becomes a note under `.calyx/reasoning/record-conflicts/`. The note is not a winner.
+
+What counts as current comes from the status line plus Supersedes / Superseded-by. Legal tokens are `proposed`, `ratified`, `superseded`, and `abandoned`. A proposed superseder is not current policy. Decision prose is not policy.
+
+The Friday sweep reads `calyx/record` and writes these pages back onto it:
+
+- **Build journal** — verdicts for a finished log. A log with no options table stays unfinished.
+- **Report card** — one row per log and ADR. Artifact counts only. No person score.
+- **Dashboard** — the same fields on one page, grouped by thread.
+- **Best practice** — the gate stays closed until a human adds `.calyx/reasoning/practices/<name>.md` with `Share: org`. Logs, ADRs, and digests are not candidates.
+- **UI** — Operating, Learned, and Best practice in `.calyx/reasoning/reports/ui/index.html`. No network assets.
+
+A missed Friday stays a gap. A gap over 14 days names the skipped Fridays. 10th Man is not triggered, triggered and unwritten, or written. A pointer inside a feature log is not a written pass. Inbox emptiness is not a health signal.
+
+Also in this pin, untagged on `main` since **v1.1.0**: org-lift cadence, thin end-of-week governance, scaffold formatting defaults, the knowledge feedback loop, the status report, the ADR adoption checklist, and the Cursor model-routing kit. Continuous impact scoring stays parked ([ADR-0001](docs/decisions/ADR-0001-governance-feedback-and-deferred-telemetry.md)).
+
+**Adopt:** `cd .calyx/core && git fetch && git checkout v1.2.0`, then from the project root `bash .calyx/core/tooling/calyx-setup-capture.sh` and `bash .calyx/core/tooling/calyx-verify-capture.sh`. Record an ADR in the project if the journal, report card, dashboard, or Friday sweep becomes part of the team's rhythm. Protect the remote `calyx/record` branch against force-push and deletion. Ordinary pushes still need to work, because the sweep publishes there.
+
+New scaffolds include `.github/workflows/calyx-record.yml`. It checks out the default branch, because `calyx/record` does not contain the script.
+
+This release does not rewrite existing ADR Decision text, backfill skipped weeks, score people, or promote a project corpus into `.calyx/org/`.
+
 ## 1.7.8 (manifest) — Durable record, status resolver, catch-up sweep
 
 - **`tooling/calyx-record.sh`** — keeps `calyx/record` as memory that outlives the product branch. Copies `.calyx/reasoning/` (not `inbox/`), `.calyx/decisions/`, and `.calyx/taxonomy/local-tags.yaml` on commit and on Cursor stop, without checking the branch out. New filenames union. A conflicting edit to an existing ADR stays put and becomes a note under `.calyx/reasoning/record-conflicts/`.
