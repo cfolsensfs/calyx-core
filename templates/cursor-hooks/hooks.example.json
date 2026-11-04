@@ -14,6 +14,9 @@
     "stop": [
       {
         "command": ".cursor/hooks/log-chat-turn.sh"
+      },
+      {
+        "command": ".cursor/hooks/calyx-record-stop.sh"
       }
     ]
   }

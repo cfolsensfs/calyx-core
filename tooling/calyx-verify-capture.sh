@@ -44,6 +44,12 @@ else
   fail ".calyx/core/tooling/calyx-setup-capture.sh missing"
 fi
 
+if [[ -f "$ROOT/.calyx/core/tooling/calyx-record.sh" ]]; then
+  ok "calyx-record.sh present"
+else
+  fail ".calyx/core/tooling/calyx-record.sh missing - update the calyx-core pin"
+fi
+
 if [[ -f "$ROOT/.calyx/core/templates/cursor-hooks/hooks.example.json" ]]; then
   ok "cursor-hooks templates in core bundle"
 else
@@ -90,6 +96,9 @@ for name in ("beforeSubmitPrompt", "afterAgentResponse"):
 sys.exit(0)
 PY
     ok "hooks.json parses and references log-chat-turn"
+    if ! grep -q 'calyx-record-stop.sh' "$HOOKS_JSON" 2>/dev/null; then
+      warn "hooks.json has no calyx-record-stop.sh — re-run calyx-setup-capture.sh so agent stop copies dirty Calyx paths"
+    fi
   else
     fail "hooks.json invalid or missing beforeSubmitPrompt/afterAgentResponse -> log-chat-turn - merge templates/cursor-hooks/hooks.example.json"
   fi
@@ -106,6 +115,16 @@ if [[ "${CI_MODE}" -eq 0 ]]; then
     ok "post-commit invokes calyx-post-commit.sh"
   else
     fail "Git post-commit hook missing or does not call calyx-post-commit.sh - run: bash .calyx/core/tooling/install-calyx-git-hooks.sh (or calyx-setup-capture.sh)"
+  fi
+  if [[ -f "$PC" ]] && grep -q 'calyx-record.sh' "$PC" 2>/dev/null; then
+    ok "post-commit copies memory onto calyx/record"
+  else
+    fail "post-commit does not call calyx-record.sh - re-run calyx-setup-capture.sh"
+  fi
+  if git show-ref --verify --quiet refs/heads/calyx/record; then
+    ok "calyx/record exists"
+  else
+    warn "calyx/record not opened yet - the next Calyx commit or sweep creates it"
   fi
 else
   ok "(skipped) post-commit hook install - not required in CI"

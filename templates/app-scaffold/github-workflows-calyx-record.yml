@@ -1,0 +1,41 @@
+# Catch-up sweep onto calyx/record.
+# Friday run always sweeps. A push to calyx/record sweeps only when the latest
+# sweep is older than seven days, so the sweep's own push does not loop.
+# Checkout stays on the default branch: calyx/record does not contain this script.
+
+name: Calyx record sweep
+
+on:
+  schedule:
+    - cron: "15 16 * * 5"
+  push:
+    branches: [calyx/record]
+
+permissions:
+  contents: write
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Fetch calyx/record
+        run: git fetch origin calyx/record:refs/heads/calyx/record || true
+
+      - name: Sweep
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            bash .calyx/core/tooling/calyx-record-sweep.sh --if-older-than 7
+          else
+            bash .calyx/core/tooling/calyx-record-sweep.sh
+          fi
+
+      - name: Publish calyx/record
+        run: |
+          git show-ref --verify --quiet refs/heads/calyx/record || exit 0
+          git push origin refs/heads/calyx/record

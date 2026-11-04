@@ -2,6 +2,19 @@
 
 All notable changes to this bundle are documented here. The **Git tag** (e.g. **`v1.1.0`**) is what consumer repos should pin in `.calyx/core`. The **`manifest.yaml` -> `version`** field is a monotonic bundle index for drift tooling and may differ from the tag.
 
+## 1.7.8 (manifest) — Durable record, status resolver, catch-up sweep
+
+- **`tooling/calyx-record.sh`** — keeps `calyx/record` as memory that outlives the product branch. Copies `.calyx/reasoning/` (not `inbox/`), `.calyx/decisions/`, and `.calyx/taxonomy/local-tags.yaml` on commit and on Cursor stop, without checking the branch out. New filenames union. A conflicting edit to an existing ADR stays put and becomes a note under `.calyx/reasoning/record-conflicts/`.
+- **`calyx-setup-capture.sh`** installs that hook. **`calyx-verify-capture.sh`** checks it.
+- **`tooling/calyx_resolve.py`** — policy comes from the status line plus Supersedes / Superseded-by. Legal tokens are proposed, ratified, superseded, abandoned. A proposed superseder is not current.
+- **`tooling/calyx-report.sh`** — report card on `calyx/record`. One row per log and ADR. No person score. No Decision prose.
+- **`tooling/calyx-dashboard.sh`** — one page grouped by thread: scope, current policy, status token, supersedes, ratified date, open-action age, sweep gaps, digest gaps when a digest already exists, and 10th Man state. No person score. No recommended pattern.
+- **`tooling/calyx-best-practice.sh`** — best-practice page on `calyx/record`. The gate stays closed until a human adds a practice file with `Share: org`. Logs, ADRs, and digests are not candidates.
+- **`tooling/calyx-journal.sh`** — Build Journal on `calyx/record`. Verdicts for finished logs. A missing options table stays unfinished and the rest of that file is not copied onto the page.
+- **`tooling/calyx-ui.sh`** — three local pages (Operating, Learned, Best practice) at `.calyx/reasoning/reports/ui/index.html`. The sweep writes that file. A closed gate recommends no pattern. Decision prose stays off the page.
+- **`tooling/calyx-record-sweep.sh`** — catch-up sweep written back onto `calyx/record`. Also writes the journal, the UI pages, and the other reports. A gap over 14 days names the skipped Fridays. Logs without an options table stay unfinished. 10th Man is not triggered, triggered and unwritten, or written. Inbox emptiness is not a health signal.
+- Scaffold workflow **`templates/app-scaffold/github-workflows-calyx-record.yml`** — Friday schedule, and again on push to `calyx/record` when the latest sweep is older than seven days.
+
 ## 1.7.7 (manifest) — Cursor model routing + Agent context in artifacts
 
 - New templates: **`templates/cursor-model-routing/`** (`MODEL-ROUTING.md`, `model-routing.mdc`, `README.md`) — task-first model choice; useful with or without Calyx

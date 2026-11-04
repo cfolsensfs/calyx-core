@@ -1,7 +1,7 @@
 # Calyx core bundle — intended for copy/sync into project .calyx/core/
 # Bump version when moving or renaming paths so downstream sync can detect drift.
 
-version: "1.7.7"
+version: "1.7.8"
 
 bundle:
   constitution:
@@ -36,6 +36,20 @@ bundle:
     - tooling/ollama-run.sh
     - tooling/calyx-closeout.sh
     - tooling/calyx-post-commit.sh
+    - tooling/calyx-record.sh
+    - tooling/calyx-journal.sh
+    - tooling/calyx_journal.py
+    - tooling/calyx-report.sh
+    - tooling/calyx_report.py
+    - tooling/calyx-dashboard.sh
+    - tooling/calyx_dashboard.py
+    - tooling/calyx-best-practice.sh
+    - tooling/calyx_best_practice.py
+    - tooling/calyx-ui.sh
+    - tooling/calyx_ui.py
+    - tooling/calyx-record-sweep.sh
+    - tooling/calyx_record_sweep.py
+    - tooling/calyx_resolve.py
     - tooling/install-calyx-git-hooks.sh
     - tooling/calyx-setup-capture.sh
     - tooling/calyx-install-agent-roles.sh
@@ -67,6 +81,7 @@ app_scaffold_templates:
   - templates/app-scaffold/docs-GIT.md
   - templates/app-scaffold/github-workflows-calyx-verify.yml
   - templates/app-scaffold/github-workflows-calyx-feedback.yml
+  - templates/app-scaffold/github-workflows-calyx-record.yml
   - templates/app-scaffold/pr-template-calyx-compliance.md
   - templates/cursor-model-routing/MODEL-ROUTING.md
   - templates/cursor-model-routing/model-routing.mdc
@@ -101,6 +116,7 @@ optional:
     - docs/adr-adoption-checklist.md
     - docs/cursor-first-showcase.md
     - docs/calyx-status-report.md
+    - docs/calyx-record.md
     - docs/experiments-and-future.md
     - docs/impact-telemetry.md
     - docs/decisions/ADR-0001-governance-feedback-and-deferred-telemetry.md

@@ -39,6 +39,14 @@ CALYX="$ROOT/.calyx/core/tooling/calyx-post-commit.sh"
 if [ -f "$CALYX" ]; then
   /usr/bin/env bash "$CALYX" || true
 fi
+# Calyx record — copy memory onto calyx/record without checking it out.
+CORE_RECORD="$ROOT/.calyx/core/tooling/calyx-record.sh"
+LOCAL_RECORD="$GIT_DIR/hooks/calyx-record.sh"
+if [ -f "$CORE_RECORD" ]; then
+  /usr/bin/env bash "$CORE_RECORD" sync-commit || true
+elif [ -f "$LOCAL_RECORD" ]; then
+  /usr/bin/env bash "$LOCAL_RECORD" sync-commit || true
+fi
 USER_HOOK="$GIT_DIR/hooks/post-commit.user"
 if [ -x "$USER_HOOK" ]; then
   "$USER_HOOK" "$@" || true

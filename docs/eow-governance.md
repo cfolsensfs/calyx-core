@@ -76,6 +76,10 @@ Persistent status model:
 
 If no condition matches, the runner records explicit **no-trigger** rationale.
 
+## Record sweep
+
+`calyx-eow-governance.sh` inspects the checkout. Memory that lives only on another product branch is invisible to it. **`calyx-record-sweep.sh`** reads **`calyx/record`** when that ref has memory, names skipped Fridays, and writes the sweep back onto the ref. See [calyx-record.md](calyx-record.md).
+
 ## Notes
 
 - Report-first by default; strict mode is optional.

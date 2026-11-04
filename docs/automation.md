@@ -25,6 +25,11 @@ That installs the hook below **and** syncs Cursor hook scripts. Forks may strip 
 | **Agent role index (cpl)** | **Script** | `calyx-install-agent-roles.sh` — writes **`.calyx/AGENT_ROLES.md`** from core; invoked by **`calyx-setup-capture.sh`**; **`--force`** overwrites. |
 | **Org lift (cpl → col) / taxonomy** | **Agent + prompts** | `org-lift-cadence.txt` (cadence + nudges), `promote-cpl-to-col.txt`, `librarian-taxonomy-sync.txt` — human merges; see [workflow.md](workflow.md). |
 | **Cursor model routing** | **Scaffold + rules** | `templates/cursor-model-routing/` → `agents/MODEL-ROUTING.md` + `.cursor/rules/model-routing.mdc`; see [first-run.md](first-run.md). |
+| **Durable record** | **Yes** (with hook) | `calyx-record.sh` copies reasoning, decisions, and `local-tags.yaml` onto `calyx/record` after commit and on Cursor stop. Inbox and chat logs stay off it. See [calyx-record.md](calyx-record.md). |
+| **Catch-up sweep** | **Script + Friday Action** | `calyx-record-sweep.sh` reads that ref and writes the sweep, journal, report card, dashboard, best-practice page, and UI back onto it. A missed Friday stays a gap. |
+| **UI pages** | **Script** | `calyx-ui.sh` — Operating, Learned, and Best practice in `.calyx/reasoning/reports/ui/index.html`. See [calyx-record.md](calyx-record.md). |
+| **Dashboard** | **Script** | `calyx-dashboard.sh` — one page grouped by thread under `.calyx/reasoning/reports/dashboard/`. See [calyx-record.md](calyx-record.md). |
+| **Best practice** | **Script** | `calyx-best-practice.sh` — gate closed until a human practice file sets `Share: org`. See [calyx-record.md](calyx-record.md). |
 | **Thin EOW governance** | **Script + JSON reports** | `calyx-eow-governance.sh` runs weekly intake/distill/hygiene/conflicts/trigger report; see [eow-governance.md](eow-governance.md). |
 | **Calyx Status report (v1)** | **Script + MD/JSON** | `calyx-status-report.sh` — artifact-level summary (hooks, inbox, decision memory, latest EOW/feedback, col mount); see [calyx-status-report.md](calyx-status-report.md). |
 | **Knowledge feedback loop** | **Script + policy modes** | `calyx-feedback-loop.sh` classifies changes and enforces evidence by mode (`learn/guided/guardrail`); see [feedback-loop.md](feedback-loop.md). |

@@ -46,6 +46,13 @@ else
   echo "calyx-setup-capture: .cursor/hooks.json already exists — ensure it runs .cursor/hooks/log-chat-turn.sh"
 fi
 
+RECORD="${SCRIPT_DIR}/calyx-record.sh"
+if [[ -f "${RECORD}" ]]; then
+  bash "${RECORD}" install
+else
+  echo "calyx-setup-capture: note — ${RECORD} missing (skip record hook)"
+fi
+
 ROLES="${SCRIPT_DIR}/calyx-install-agent-roles.sh"
 if [[ -f "${ROLES}" ]]; then
   bash "${ROLES}"
