@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to this bundle are documented here. The **Git tag** (e.g. **`v1.1.0`**) is what consumer repos should pin in `.calyx/core`. The **`manifest.yaml` -> `version`** field is a monotonic bundle index for drift tooling and may differ from the tag.
+All notable changes to this bundle are documented here. The **Git tag** (e.g. **`v1.2.0`**) is what consumer repos should pin in `.calyx/core`. The **`manifest.yaml` -> `version`** field is a monotonic bundle index for drift tooling and may differ from the tag.
 
 ## v1.2.0 — 2026-11-04
 

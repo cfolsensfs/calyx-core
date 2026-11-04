@@ -2,7 +2,7 @@
 
 **Calyx** is a **Git-native bundle and convention** for teams that use **Git + Cursor + bash**: constitution, specialist prompts, taxonomy, templates, **capture** (Git + Cursor hooks), **weekly governance**, a **knowledge feedback loop** (classify changes → require reasoning/ADR evidence in `learn` / `guided` / `guardrail` modes), a **status report** (artifact-level “is Calyx working?” without scoring people), **agent role** indexing and **org lift** prompts (calyx project level → calyx org level), and **scaffold defaults** (formatting, optional CI checks). This repo is **not an installable product**; it is the **calyx core layer (ccl)** you submodule at **`.calyx/core/`**. If you fork it and strip the hooks and scripts, you no longer have the maintained baseline—see [CHANGELOG.md](CHANGELOG.md) for what each **manifest** version added.
 
-**Latest tag:** **`v1.1.0`** (pin in `.calyx/core`; bundle index **`1.7.8`** in [`manifest.yaml`](manifest.yaml)) · [CHANGELOG.md](CHANGELOG.md) · [Releases](https://github.com/cfolsensfs/calyx-core/releases) · [MIT License](LICENSE) · [Philosophy (one sentence)](docs/philosophy.md#in-one-sentence) · [Hosting on GitHub](docs/github-repository-setup.md)
+**Latest tag:** **`v1.2.0`** (pin in `.calyx/core`; bundle index **`1.7.8`** in [`manifest.yaml`](manifest.yaml)) · [CHANGELOG.md](CHANGELOG.md) · [Releases](https://github.com/cfolsensfs/calyx-core/releases) · [MIT License](LICENSE) · [Philosophy (one sentence)](docs/philosophy.md#in-one-sentence) · [Hosting on GitHub](docs/github-repository-setup.md)
 
 **Read next:** [Philosophy](docs/philosophy.md) · [Why Calyx matters now](docs/why-calyx-now.md) · [Cursor-first showcase](docs/cursor-first-showcase.md) · [Experiments and future directions](docs/experiments-and-future.md)
 
@@ -45,7 +45,7 @@ The lasting power is local first: teams keep their “why,” reuse it, and impr
 | **Agent roles / org lift / taxonomy prompts** | **`tooling/calyx-install-agent-roles.sh`** → **`.calyx/AGENT_ROLES.md`**; **`prompts/org-lift-cadence.txt`**, **`prompts/promote-cpl-to-col.txt`**, **`prompts/librarian-taxonomy-sync.txt`**; **`prompts/README.md`** |
 | **Code quality defaults (new repos)** | Scaffold **`templates/app-scaffold/`** — **`.editorconfig`**, **`.prettierrc.json`**, **`.prettierignore`**; norms in **`AGENTS.md`** / **`docs-GIT.md`** |
 | **Machine index** | `manifest.yaml` |
-| **Cutting releases** | **`docs/releasing.md`** — maintainers, tags (**`v1.1.0`** current), pre-flight checklist |
+| **Cutting releases** | **`docs/releasing.md`** — maintainers, tags (**`v1.2.0`** current), pre-flight checklist |
 | **GitHub** | **`docs/github-repository-setup.md`** — visibility, description, releases, traffic |
 | **Changelog** | **`CHANGELOG.md`** |
 | **License** | **`LICENSE`** (MIT) |
@@ -74,7 +74,7 @@ The lasting power is local first: teams keep their “why,” reuse it, and impr
 
 ## Consumption model
 
-1. **Submodule** this repo at **`.calyx/core/`** in each project (pin **`v1.1.0`** or a **newer tag** deliberately once you adopt capture).
+1. **Submodule** this repo at **`.calyx/core/`** in each project (pin **`v1.2.0`** or a **newer tag** deliberately once you adopt capture).
 2. **After every clone** (each machine): **`bash .calyx/core/tooling/calyx-setup-capture.sh`** from the project root—installs **git** + **Cursor** capture. Requires **`python3`** on `PATH` for chat logging.
 3. **Optional org layer** (e.g. Scalefree): second submodule at **`.calyx/org/`** for non-sensitive agency-wide defaults—see `templates/dot-calyx-README.md` for the layout.
 4. **Project-local** content always lives beside those mounts: `.calyx/reasoning/`, `.calyx/decisions/`, `.calyx/taxonomy/local-tags.yaml`.
@@ -109,4 +109,4 @@ Requires **`gh auth login`** for automatic `gh repo create`. Use `--no-github` i
 - **`calyx-core`** — generic Calyx bundle; submodule at **`.calyx/core/`** in every project.
 - **Org repo** (e.g. **`calyx-scalefree-org`**) — optional second submodule at **`.calyx/org/`** for your studio’s shared, non-sensitive layer.
 - **Project repos** — one repo per product or client; each has its own **local** `.calyx/reasoning/` and `.calyx/decisions/`.
-- Tag releases on **calyx-core** (e.g. **`v1.1.0`**) so projects can pin a known-good bundle. Maintainer checklist: **[docs/releasing.md](docs/releasing.md)**.
+- Tag releases on **calyx-core** (e.g. **`v1.2.0`**) so projects can pin a known-good bundle. Maintainer checklist: **[docs/releasing.md](docs/releasing.md)**.

@@ -29,7 +29,7 @@ Root **`LICENSE`**: **MIT**. If the UI does not pick it up after push: **Setting
 
 ## Release
 
-**GitHub Release** from the current tag (e.g. **`v1.1.0`**); notes from [CHANGELOG.md](../CHANGELOG.md). New projects: pin **`v1.1.0`** or newer in `.calyx/core` ([new-project.md](new-project.md)).
+**GitHub Release** from the current tag (e.g. **`v1.2.0`**); notes from [CHANGELOG.md](../CHANGELOG.md). New projects: pin **`v1.2.0`** or newer in `.calyx/core` ([new-project.md](new-project.md)).
 
 ## Traffic and stats
 
