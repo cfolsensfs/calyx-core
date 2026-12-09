@@ -364,7 +364,7 @@ cmd_flush_batch() {
     echo "calyx-record: flush-batch needs CALYX_RECORD_BATCH_DIR" >&2
     exit 1
   fi
-  if ! find "$dir" -type f -print -quit | grep -q .; then
+  if [[ -z "$(find "$dir" -type f -print -quit)" ]]; then
     echo "calyx-record: batch empty; no commit" >&2
     return 0
   fi
