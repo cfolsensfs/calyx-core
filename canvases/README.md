@@ -1,35 +1,35 @@
 # Cursor canvases
 
-Interactive `.canvas.tsx` files for Cursor must live in this folder (`canvases/` at the repo root).
+Interactive `.canvas.tsx` files for Cursor live in this folder (`canvases/` at the repo root). Cursor discovers them here. The source path is `canvases/calyx-flow-demo.canvas.tsx`, not `examples/`.
 
-- **Calyx flow demo:** `calyx-flow-demo.canvas.tsx` — install → capture → distill → enforce → actionable output
+- **Calyx flow demo:** `calyx-flow-demo.canvas.tsx` — Problem → Install → Capture → Distill & bind → Enforce → Actionable
 
-## Open the rendered view (not source code)
+## Open the preview
 
-**Clicking the file in the explorer opens the TSX source.** That is normal. Use one of these to see the interactive canvas:
+Clicking the file in the explorer opens the TypeScript source. The preview is a separate command.
 
-### Option A — With the file open (fastest)
+1. Open `canvases/calyx-flow-demo.canvas.tsx`.
+2. Open the command palette: `Cmd+Shift+P` (macOS) or `Ctrl+Shift+P` (Windows and Linux).
+3. Run **Open visible inline canvas preview**.
 
-1. Open `canvases/calyx-flow-demo.canvas.tsx` (source tab is fine).
-2. `Cmd+Shift+P` / `Ctrl+Shift+P`
-3. Run **`Open visible inline canvas preview`**
+That command renders the file you already have open.
 
-### Option B — Canvas picker
+To pick the canvas from a list instead:
 
-1. Switch to **Editor** view (Open Canvas is often missing in Agents-only layout).
-2. `Cmd+Shift+P` / `Ctrl+Shift+P`
-3. Run **`Open Canvas`**
-4. Pick **`calyx-flow-demo`**
-5. If it is not in the short list, click **⋯ (Show more)** for the full sidebar.
+1. Switch to the Editor view. **Open Canvas** is often missing in the Agents-only layout.
+2. Open the command palette.
+3. Run **Open Canvas**.
+4. Pick **calyx-flow-demo**. If it is not in the short list, choose **Show more**.
 
-### Option C — From agent chat
+From chat, you can ask to open `canvases/calyx-flow-demo.canvas.tsx` as a canvas, then click the canvas card in the reply if one appears.
 
-Ask in Cursor chat: *“Open and render `canvases/calyx-flow-demo.canvas.tsx` as a canvas”* — then click the **canvas card** in the agent reply (if one appears).
+## Blank preview
 
-## If preview is blank or errors
+A blank pane usually means the canvas host did not attach, not that the file is empty.
 
-- Update Cursor (Canvas needs a recent 3.x build).
-- Restart Cursor, then try Option A again.
-- Check **Help → Toggle Developer Tools → Console** for canvas server errors (known issue on some setups).
+- Update Cursor. Canvas needs a recent 3.x build.
+- Close the preview tab, restart Cursor, reopen the file, and run **Open visible inline canvas preview** again.
+- Open **Help → Toggle Developer Tools → Console** and look for a canvas server error. On some setups the preview stays blank until Cursor is restarted after that error.
+- Confirm the file is under `canvases/` at the repo root. A copy under `examples/` is not discovered.
 
-Fixtures referenced by the canvas remain under `examples/demo-walkthrough/`. Markdown fallback: `docs/calyx-animated-flow.md`.
+Fixtures the canvas quotes live under `examples/demo-walkthrough/`. The same story in markdown is `docs/calyx-animated-flow.md`.
