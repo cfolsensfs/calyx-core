@@ -32,4 +32,4 @@ A blank pane usually means the canvas host did not attach, not that the file is 
 - Open **Help → Toggle Developer Tools → Console** and look for a canvas server error. On some setups the preview stays blank until Cursor is restarted after that error.
 - Confirm the file is under `canvases/` at the repo root. A copy under `examples/` is not discovered.
 
-Fixtures the canvas quotes live under `examples/demo-walkthrough/`. The same story in markdown is `docs/calyx-animated-flow.md`.
+Fixtures the canvas quotes live under `examples/demo-walkthrough/`. The same story in markdown is `docs/calyx-animated-flow.md`. A browser copy that does not need Cursor is `demo/index.html`.

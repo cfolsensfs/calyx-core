@@ -21,6 +21,16 @@
 
 ---
 
+## One-command demo
+
+From a clone of calyx-core:
+
+```bash
+bash tooling/calyx-demo.sh
+```
+
+That builds a throwaway project, replays these fixtures, classifies the committed Redis change, and opens the generated UI. A committed copy of that page is [`ui/index.html`](ui/index.html). The same file is published from [`demo/sample/index.html`](../../demo/sample/index.html). Regenerate both with `make demo-sample`. A browser walkthrough that does not need Cursor is [`demo/index.html`](../../demo/index.html).
+
 ## Optional: regenerate live reports
 
 From a Calyx-enabled project repo (not required to view fixtures):
