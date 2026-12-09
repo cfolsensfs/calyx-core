@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import re
 import subprocess
 import tempfile
 from datetime import date, datetime, timezone
@@ -16,6 +17,25 @@ from pathlib import Path
 
 def _esc(value: object) -> str:
     return html.escape("" if value is None else str(value), quote=True)
+
+
+def _inline(value: object) -> str:
+    """Escape HTML, then render bold, inline code, and links inside a table cell."""
+    text = _esc(value)
+    codes: list[str] = []
+
+    def stash(match: re.Match[str]) -> str:
+        codes.append(match.group(1))
+        return f"@@CODE{len(codes) - 1}@@"
+
+    text = re.sub(r"`([^`]+)`", stash, text)
+    text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', text)
+    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
+
+    def restore(match: re.Match[str]) -> str:
+        return f"<code>{codes[int(match.group(1))]}</code>"
+
+    return re.sub(r"@@CODE(\d+)@@", restore, text)
 
 
 def _scope_line(payload: dict) -> str:
@@ -29,7 +49,7 @@ def _rows(headers: list[str], rows: list[list[object]]) -> str:
     head = "".join(f"<th>{_esc(cell)}</th>" for cell in headers)
     body = []
     for row in rows:
-        cells = "".join(f"<td>{_esc(cell)}</td>" for cell in row)
+        cells = "".join(f"<td>{_inline(cell)}</td>" for cell in row)
         body.append(f"<tr>{cells}</tr>")
     if not body:
         body.append(f'<tr><td colspan="{len(headers)}">none</td></tr>')
@@ -197,6 +217,8 @@ def render_ui(sweep: dict, journal: dict, card: dict, practice: dict) -> str:
   h3 {{ font-size: 1rem; margin: 1.25rem 0 0.35rem; }}
   table {{ width: 100%; border-collapse: collapse; background: #fff; }}
   th, td {{ text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #ddd; vertical-align: top; }}
+  code {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }}
+  a {{ color: #0b57d0; }}
   p {{ margin: 0.4rem 0; }}
 </style>
 </head>

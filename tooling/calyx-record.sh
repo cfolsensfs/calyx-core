@@ -17,11 +17,15 @@
 #   calyx-record.sh sync-commit [<ref>]
 #   calyx-record.sh sync-worktree
 #   calyx-record.sh import --from-dir <dir> --message <text>
+#   calyx-record.sh flush-batch --message <text>
 #   calyx-record.sh install
 #
 # Env:
-#   CALYX_RECORD_REPO   project git root (default: cwd / this repo)
-#   CALYX_SKIP_RECORD=1 skip sync-commit and sync-worktree
+#   CALYX_RECORD_REPO        project git root (default: cwd / this repo)
+#   CALYX_SKIP_RECORD=1      skip sync-commit and sync-worktree
+#   CALYX_RECORD_BATCH_DIR   stage import files here and skip the commit.
+#                            flush-batch writes one commit. An unchanged tree
+#                            does not get a commit.
 
 set -euo pipefail
 
@@ -240,6 +244,10 @@ dirty_memory_paths() {
 
 cmd_sync_worktree() {
   local branch parent path blob label index new_tree old_tree new msgfile
+  if [[ -n "${CALYX_RECORD_BATCH_DIR:-}" ]]; then
+    echo "calyx-record: sync-worktree waits until the batch is flushed" >&2
+    return 0
+  fi
   branch="$(git_repo rev-parse --abbrev-ref HEAD 2>/dev/null || echo HEAD)"
   if [[ "$branch" == "calyx/record" ]]; then
     exit 0
@@ -284,6 +292,7 @@ commit_index() {
   old_tree="$(git_repo rev-parse "${parent}^{tree}")"
   rm -f "$index"
   if [[ "$new_tree" == "$old_tree" ]]; then
+    echo "calyx-record: unchanged; no commit" >&2
     printf '%s\n' "$parent"
     return 0
   fi
@@ -312,6 +321,19 @@ cmd_import() {
     echo "calyx-record: import needs --from-dir" >&2
     exit 1
   fi
+  if [[ -n "${CALYX_RECORD_BATCH_DIR:-}" ]]; then
+    local rel
+    mkdir -p "${CALYX_RECORD_BATCH_DIR}"
+    while IFS= read -r file; do
+      [[ -z "$file" ]] && continue
+      rel="${file#"$from"/}"
+      is_tracked_memory_path "$rel" || continue
+      mkdir -p "${CALYX_RECORD_BATCH_DIR}/$(dirname "$rel")"
+      cp "$file" "${CALYX_RECORD_BATCH_DIR}/$rel"
+    done < <(find "$from" -type f)
+    echo "calyx-record: staged import into batch (no commit)" >&2
+    return 0
+  fi
   local parent index rel blob
   parent="$(ensure_record)"
   index="$(mktemp)"
@@ -324,6 +346,32 @@ cmd_import() {
     apply_blob "$index" "$rel" "$blob" "import"
   done < <(find "$from" -type f)
   commit_index "$index" "$parent" "$message" >/dev/null
+}
+
+cmd_flush_batch() {
+  local message="calyx: reports" dir held
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --message) message="$2"; shift 2 ;;
+      *)
+        echo "calyx-record: unknown flush-batch argument $1" >&2
+        exit 1
+        ;;
+    esac
+  done
+  dir="${CALYX_RECORD_BATCH_DIR:-}"
+  if [[ -z "$dir" || ! -d "$dir" ]]; then
+    echo "calyx-record: flush-batch needs CALYX_RECORD_BATCH_DIR" >&2
+    exit 1
+  fi
+  if ! find "$dir" -type f -print -quit | grep -q .; then
+    echo "calyx-record: batch empty; no commit" >&2
+    return 0
+  fi
+  held="$dir"
+  unset CALYX_RECORD_BATCH_DIR
+  cmd_import --from-dir "$held" --message "$message"
+  CALYX_RECORD_BATCH_DIR="$held"
 }
 
 install_post_commit() {
@@ -424,9 +472,10 @@ case "$cmd" in
   sync-commit) cmd_sync_commit "$@" ;;
   sync-worktree) cmd_sync_worktree ;;
   import) cmd_import "$@" ;;
+  flush-batch) cmd_flush_batch "$@" ;;
   install) cmd_install ;;
   *)
-    echo "calyx-record: usage: init | union <ref>... | sync-commit [ref] | sync-worktree | import --from-dir <dir> --message <text> | install" >&2
+    echo "calyx-record: usage: init | union <ref>... | sync-commit [ref] | sync-worktree | import --from-dir <dir> --message <text> | flush-batch --message <text> | install" >&2
     exit 1
     ;;
 esac
