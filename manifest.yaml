@@ -1,7 +1,7 @@
 # Calyx core bundle — intended for copy/sync into project .calyx/core/
 # Bump version when moving or renaming paths so downstream sync can detect drift.
 
-version: "1.7.8"
+version: "1.7.9"
 
 bundle:
   constitution:
@@ -62,6 +62,9 @@ bundle:
     - tooling/calyx-status-report.py
     - tooling/scaffold-cursor-app.sh
     - tooling/create-sfs-workspace.sh
+    - tooling/calyx-publish-reports.sh
+    - tooling/calyx-demo.sh
+    - tooling/calyx-demo-sample.sh
     - tooling/install-calyx-core-git-hooks.sh
     - tooling/calyx-setup-core-workspace.sh
     - tooling/calyx-verify-core-workspace.sh
@@ -119,6 +122,8 @@ optional:
     - docs/adr-adoption-checklist.md
     - docs/cursor-first-showcase.md
     - docs/calyx-animated-flow.md
+    - docs/README.md
+    - docs/deliverables.md
     - docs/calyx-status-report.md
     - docs/calyx-record.md
     - docs/experiments-and-future.md
