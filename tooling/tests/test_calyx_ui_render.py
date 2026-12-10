@@ -47,6 +47,25 @@ class UiRenderTests(unittest.TestCase):
         self.assertIn('<a href="decisions/ADR-0003.md">ADR</a>', page)
         self.assertNotIn("**Chosen**", page)
 
+    def test_table_cells_link_relative_paths_and_anchors_only(self):
+        page = _page(
+            "**Chosen** [ADR](decisions/ADR-0003.md) [here](#learned) "
+            "[run](javascript:1) [blob](data:text/html,x) [web](https://example.com) "
+            "[plain](http://example.com)"
+        )
+        self.assertIn("<strong>Chosen</strong>", page)
+        self.assertNotIn("**Chosen**", page)
+        self.assertIn('<a href="decisions/ADR-0003.md">ADR</a>', page)
+        self.assertIn('<a href="#learned">here</a>', page)
+        self.assertIn("[run](javascript:1)", page)
+        self.assertIn("[blob](data:text/html,x)", page)
+        self.assertIn("[web](https://example.com)", page)
+        self.assertIn("[plain](http://example.com)", page)
+        self.assertNotIn('<a href="javascript:', page)
+        self.assertNotIn('<a href="data:', page)
+        self.assertNotIn('<a href="https:', page)
+        self.assertNotIn('<a href="http:', page)
+
     def test_table_cells_escape_html(self):
         page = _page("<script>alert(1)</script>")
         self.assertNotIn("<script>", page)

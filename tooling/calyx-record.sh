@@ -24,7 +24,9 @@
 #   CALYX_RECORD_REPO        project git root (default: cwd / this repo)
 #   CALYX_SKIP_RECORD=1      skip sync-commit and sync-worktree
 #   CALYX_RECORD_BATCH_DIR   stage import files here and skip the commit.
-#                            flush-batch writes one commit. An unchanged tree
+#                            sync-worktree is skipped while a batch is open;
+#                            the caller must sync first. flush-batch commits
+#                            only those staged files. An unchanged tree
 #                            does not get a commit.
 
 set -euo pipefail
@@ -244,8 +246,9 @@ dirty_memory_paths() {
 
 cmd_sync_worktree() {
   local branch parent path blob label index new_tree old_tree new msgfile
+  # flush-batch imports only files the report scripts already staged.
   if [[ -n "${CALYX_RECORD_BATCH_DIR:-}" ]]; then
-    echo "calyx-record: sync-worktree waits until the batch is flushed" >&2
+    echo "calyx-record: sync-worktree skipped while a batch is open; the caller must sync first" >&2
     return 0
   fi
   branch="$(git_repo rev-parse --abbrev-ref HEAD 2>/dev/null || echo HEAD)"

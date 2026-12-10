@@ -19,8 +19,20 @@ def _esc(value: object) -> str:
     return html.escape("" if value is None else str(value), quote=True)
 
 
+_URI_SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
+
+
+def _reading_link(target: str) -> bool:
+    """Relative paths and #anchors only. A scheme stays escaped text."""
+    if _URI_SCHEME.match(target):
+        return False
+    if target.startswith("#"):
+        return True
+    return not target.startswith(("/", "\\"))
+
+
 def _inline(value: object) -> str:
-    """Escape HTML, then render bold, inline code, and links inside a table cell."""
+    """Escape HTML, then render bold, inline code, and local links in a cell."""
     text = _esc(value)
     codes: list[str] = []
 
@@ -28,8 +40,14 @@ def _inline(value: object) -> str:
         codes.append(match.group(1))
         return f"@@CODE{len(codes) - 1}@@"
 
+    def link(match: re.Match[str]) -> str:
+        label, target = match.group(1), match.group(2)
+        if not _reading_link(target):
+            return match.group(0)
+        return f'<a href="{target}">{label}</a>'
+
     text = re.sub(r"`([^`]+)`", stash, text)
-    text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', text)
+    text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
 
     def restore(match: re.Match[str]) -> str:
