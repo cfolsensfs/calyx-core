@@ -24,6 +24,12 @@ Example:
 bash .calyx/core/tooling/calyx-feedback-loop.sh --mode guided
 ```
 
+On a clean tree the runner reports `trivial` because it only sees uncommitted files. Pass `--base <ref>` to classify commits from that ref through `HEAD`:
+
+```bash
+bash .calyx/core/tooling/calyx-feedback-loop.sh --mode guided --base HEAD~1
+```
+
 ## Classification classes
 
 - `trivial`

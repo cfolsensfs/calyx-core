@@ -11,6 +11,8 @@
 
 Document both in the GitHub **Release notes** when you publish.
 
+The README shows the recommended tag and the current bundle index next to each other and says they differ. Leave them as two numbers. Do not renumber the tag so its digits match the index.
+
 ## Pre-flight checklist (before any new `v1.x.y` tag)
 
 1. **Scripts**

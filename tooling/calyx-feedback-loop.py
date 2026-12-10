@@ -40,7 +40,20 @@ def _git(*args: str, cwd: Path) -> str:
     return out.strip()
 
 
-def changed_files_and_stats(root: Path) -> tuple[List[str], Dict[str, int]]:
+def _lines_changed(numstat_raw: List[str]) -> int:
+    total = 0
+    for row in numstat_raw:
+        parts = row.split("\t")
+        if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
+            total += int(parts[0]) + int(parts[1])
+    return total
+
+
+def changed_files_and_stats(root: Path, base: str | None = None) -> tuple[List[str], Dict[str, int]]:
+    if base:
+        files = [f for f in _git("diff", "--name-only", base, "HEAD", cwd=root).splitlines() if f]
+        numstat_raw = _git("diff", "--numstat", base, "HEAD", cwd=root).splitlines()
+        return files, {"files_changed": len(files), "lines_changed": _lines_changed(numstat_raw)}
     staged = _git("diff", "--name-only", "--cached", cwd=root).splitlines()
     if staged and staged != [""]:
         files = [f for f in staged if f]
@@ -48,17 +61,15 @@ def changed_files_and_stats(root: Path) -> tuple[List[str], Dict[str, int]]:
     else:
         files = [f for f in _git("diff", "--name-only", "HEAD", cwd=root).splitlines() if f]
         numstat_raw = _git("diff", "--numstat", "HEAD", cwd=root).splitlines()
-    lines_changed = 0
-    for row in numstat_raw:
-        parts = row.split("\t")
-        if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
-            lines_changed += int(parts[0]) + int(parts[1])
-    return files, {"files_changed": len(files), "lines_changed": lines_changed}
+    return files, {"files_changed": len(files), "lines_changed": _lines_changed(numstat_raw)}
 
 
-def detect_evidence(root: Path) -> Dict[str, bool]:
-    staged = [p for p in _git("diff", "--name-only", "--cached", cwd=root).splitlines() if p]
-    changed = staged or [p for p in _git("diff", "--name-only", "HEAD", cwd=root).splitlines() if p]
+def detect_evidence(root: Path, base: str | None = None) -> Dict[str, bool]:
+    if base:
+        changed = [p for p in _git("diff", "--name-only", base, "HEAD", cwd=root).splitlines() if p]
+    else:
+        staged = [p for p in _git("diff", "--name-only", "--cached", cwd=root).splitlines() if p]
+        changed = staged or [p for p in _git("diff", "--name-only", "HEAD", cwd=root).splitlines() if p]
     has_reasoning = any(p.startswith(".calyx/reasoning/") and p.endswith(".md") and "/inbox/" not in p for p in changed)
     has_adr = any(p.startswith(".calyx/decisions/") and p.endswith(".md") and "TEMPLATE" not in p for p in changed)
     return {"reasoning": has_reasoning, "adr": has_adr}
@@ -82,6 +93,11 @@ def main() -> int:
     ap.add_argument("--project-root", default=".")
     ap.add_argument("--config", default=".calyx/feedback-config.json")
     ap.add_argument("--mode", choices=["learn", "guided", "guardrail"], default=None)
+    ap.add_argument(
+        "--base",
+        default="",
+        help="Classify committed changes from this git ref to HEAD. Without it, only the working tree is classified.",
+    )
     ap.add_argument("--override-text", default="")
     args = ap.parse_args()
 
@@ -93,9 +109,10 @@ def main() -> int:
     cfg = load_cfg(root / args.config)
     mode = args.mode or cfg["mode"]
 
-    files, stats = changed_files_and_stats(root)
+    base = args.base.strip() or None
+    files, stats = changed_files_and_stats(root, base)
     cls = classify_change(files, stats, cfg)
-    evidence = detect_evidence(root)
+    evidence = detect_evidence(root, base)
     policy = evaluate_policy(cls.change_class, mode, evidence, cls.confidence, cfg)
 
     override_payload = parse_override(args.override_text)

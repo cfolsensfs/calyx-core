@@ -36,6 +36,35 @@ class TestFeedbackIntegration(unittest.TestCase):
             self.assertIn("class", data)
             self.assertTrue((d / ".calyx/reasoning/reports/feedback/latest-feedback.md").exists())
 
+    def test_base_classifies_committed_range_on_a_clean_tree(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            self._init_repo(d)
+            (d / "apps/api/auth.ts").write_text("auth change\n")
+            (d / ".calyx/reasoning/2026-07-03-auth.md").write_text("# why\n")
+            (d / ".calyx/decisions/ADR-0002-auth.md").write_text("- **Status:** ratified\n")
+            subprocess.check_call(["git", "add", "."], cwd=d)
+            subprocess.check_call(
+                ["git", "-c", "user.name=CalyxTest", "-c", "user.email=calyx@example.com", "commit", "-m", "auth"],
+                cwd=d,
+            )
+            clean = subprocess.check_output(
+                ["python3", str(RUNNER), "--project-root", str(d), "--mode", "guided"],
+                cwd=ROOT,
+                text=True,
+            )
+            self.assertIn("class=trivial", clean)
+            ranged = subprocess.check_output(
+                ["python3", str(RUNNER), "--project-root", str(d), "--mode", "guided", "--base", "HEAD~1"],
+                cwd=ROOT,
+                text=True,
+            )
+            self.assertIn("class=architecture_binding", ranged)
+            data = json.loads((d / ".calyx/reasoning/reports/feedback/latest-feedback.json").read_text())
+            self.assertEqual(data["class"], "architecture_binding")
+            self.assertEqual(data["missing_required"], [])
+            self.assertIn("apps/api/auth.ts", data["changed_files"])
+
 
 if __name__ == "__main__":
     unittest.main()

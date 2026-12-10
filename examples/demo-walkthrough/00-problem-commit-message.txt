@@ -1,0 +1,3 @@
+fix: use redis for session cache
+
+# That's the whole story in git history — unless Calyx captured the why elsewhere.

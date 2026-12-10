@@ -123,3 +123,19 @@ class RecordTests(unittest.TestCase):
         listed = git(self.tmp, "ls-tree", "-r", "--name-only", "calyx/record")
         notes = [line for line in listed.splitlines() if "ADR-0001-host--" in line]
         self.assertEqual(len(notes), 2)
+
+    def test_publish_reports_is_one_commit_and_skips_when_unchanged(self):
+        publisher = SCRIPT.parent / "calyx-publish-reports.sh"
+        run(["bash", str(SCRIPT), "--repo", str(self.tmp), "sync-worktree"], self.tmp)
+        before = git(self.tmp, "rev-parse", "calyx/record")
+        run(["bash", str(publisher), "--project-root", str(self.tmp), "--now", "2026-07-03"], self.tmp)
+        after = git(self.tmp, "rev-parse", "calyx/record")
+        self.assertNotEqual(before, after)
+        subjects = git(self.tmp, "log", "--format=%s", f"{before}..{after}").splitlines()
+        self.assertEqual(subjects, ["calyx: reports"])
+        self.assertIn(
+            ".calyx/reasoning/reports/ui/index.html",
+            git(self.tmp, "ls-tree", "-r", "--name-only", "calyx/record"),
+        )
+        run(["bash", str(publisher), "--project-root", str(self.tmp), "--now", "2026-07-03"], self.tmp)
+        self.assertEqual(git(self.tmp, "rev-parse", "calyx/record"), after)
