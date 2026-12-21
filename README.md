@@ -21,14 +21,14 @@ For teams who already work in Cursor and git, and who need that reasoning to sta
 In a project that already has this repo as a submodule, check out the pin inside `.calyx/core` and install capture on each machine:
 
 ```bash
-cd .calyx/core && git fetch && git checkout v1.2.0
+cd .calyx/core && git fetch && git checkout v1.3.0
 cd ../..
 bash .calyx/core/tooling/calyx-setup-capture.sh
 ```
 
 Commit that submodule pointer in the project repo. A new project from this clone starts at [docs/new-project.md](docs/new-project.md).
 
-**Pin:** **`v1.2.0`** is the git tag a project checks out inside `.calyx/core`. **Bundle index:** **`1.7.9`** in [`manifest.yaml`](manifest.yaml) is a separate counter for drift checks. The two numbers are not the same, and the tag does not move when the index does. [Releasing](docs/releasing.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
+**Pin:** **`v1.3.0`** is the git tag a project checks out inside `.calyx/core`. **Bundle index:** **`1.7.9`** in [`manifest.yaml`](manifest.yaml) is a separate counter for drift checks. The two numbers are not the same, and the tag does not move when the index does. [Releasing](docs/releasing.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
 
 The rest of the docs are grouped in [docs/README.md](docs/README.md): try the demo, set up a project, or read how it works. Layer names (ccl, col, cpl) live in the [glossary](docs/glossary.md).
 
@@ -66,7 +66,7 @@ The full list of what ships is [docs/deliverables.md](docs/deliverables.md).
 
 ## Consumption model
 
-1. **Submodule** this repo at **`.calyx/core/`** in each project (pin **`v1.2.0`** or a **newer tag** deliberately once you adopt capture).
+1. **Submodule** this repo at **`.calyx/core/`** in each project (pin **`v1.3.0`** or a **newer tag** deliberately once you adopt capture).
 2. **After every clone** (each machine): **`bash .calyx/core/tooling/calyx-setup-capture.sh`** from the project root—installs **git** + **Cursor** capture and the copy onto **`calyx/record`**. Requires **`python3`** on `PATH` for chat logging.
 3. **Optional org layer** (e.g. Scalefree): second submodule at **`.calyx/org/`** for non-sensitive agency-wide defaults—see `templates/dot-calyx-README.md` for the layout.
 4. **Project-local** content always lives beside those mounts: `.calyx/reasoning/`, `.calyx/decisions/`, `.calyx/taxonomy/local-tags.yaml`. Committed reasoning (except inbox), decisions, and `local-tags.yaml` are copied onto **`calyx/record`** in the same repository.
@@ -117,4 +117,4 @@ Requires **`gh auth login`** for automatic `gh repo create`. Use `--no-github` i
 - **`calyx-core`** — generic Calyx bundle; submodule at **`.calyx/core/`** in every project.
 - **Org repo** (e.g. **`calyx-scalefree-org`**) — optional second submodule at **`.calyx/org/`** for your studio’s shared, non-sensitive layer.
 - **Project repos** — one repo per product or client; each has its own **local** `.calyx/reasoning/` and `.calyx/decisions/`.
-- Tag releases on **calyx-core** (e.g. **`v1.2.0`**) so projects can pin a known-good bundle. Maintainer checklist: **[docs/releasing.md](docs/releasing.md)**.
+- Tag releases on **calyx-core** (e.g. **`v1.3.0`**) so projects can pin a known-good bundle. Maintainer checklist: **[docs/releasing.md](docs/releasing.md)**.

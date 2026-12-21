@@ -1,12 +1,12 @@
 # Releasing calyx-core
 
-**Current recommended pin for new consumers:** **`v1.2.0`** (see [CHANGELOG.md](../CHANGELOG.md)). **`v1.1.0`** remains the agent-roles pin. **`v1.0.0`** remains the first public capture baseline. This file is for **maintainers** cutting tags.
+**Current recommended pin for new consumers:** **`v1.3.0`** (see [CHANGELOG.md](../CHANGELOG.md)). **`v1.2.0`** remains the durable-record pin. **`v1.1.0`** remains the agent-roles pin. **`v1.0.0`** remains the first public capture baseline. This file is for **maintainers** cutting tags.
 
 ## Versioning (two numbers)
 
 | What | Meaning |
 |------|--------|
-| **Git tag** (e.g. **`v1.2.0`**) | What project repos **checkout** in `.calyx/core` — “known-good release.” |
+| **Git tag** (e.g. **`v1.3.0`**) | What project repos **checkout** in `.calyx/core` — “known-good release.” |
 | **`manifest.yaml` → `version`** | Monotonic **bundle index** for sync/drift tooling. It does not have to match the Git tag digit-for-digit; it **must increase** when paths or semantics change. |
 
 Document both in the GitHub **Release notes** when you publish.
@@ -33,20 +33,20 @@ The README shows the recommended tag and the current bundle index next to each o
 
 ## Tag and push
 
-Replace **`v1.2.0`** / message with the new version:
+Replace **`v1.3.0`** / message with the new version:
 
 ```bash
 git checkout main   # or your release branch
 git pull
 # commit: changelog + manifest bump if bundle index changed
-git tag -a v1.2.0 -m "Calyx v1.2.0: durable record and reading pages (recommended pin)"
+git tag -a v1.3.0 -m "Calyx v1.3.0: demo and onboarding (recommended pin)"
 git push origin main
-git push origin v1.2.0
+git push origin v1.3.0
 ```
 
 ## After release
 
-- **Consumer repos:** `cd .calyx/core && git fetch && git checkout v1.2.0` (or newer **v1.x.y**), then `calyx-setup-capture.sh` on each machine as needed.
+- **Consumer repos:** `cd .calyx/core && git fetch && git checkout v1.3.0` (or newer **v1.x.y**), then `calyx-setup-capture.sh` on each machine as needed.
 - **GitHub:** create a **Release** from the tag; paste from [CHANGELOG.md](../CHANGELOG.md).
 - **Release notes:** mention **`calyx-setup-capture.sh`**, **`calyx-verify-capture.sh`**, **`calyx-install-agent-roles.sh`**, **`calyx-eow-governance.sh`**, **`calyx-feedback-loop.sh`**, **`SETUP_CALYX.md`**, **`docs/first-run.md`**, **`docs/eow-governance.md`**, **`docs/feedback-loop.md`**, **`docs/philosophy.md`**, **`LICENSE`**, and optional **`.github/workflows/calyx-verify.yml`** / **`calyx-feedback.yml`**.
 

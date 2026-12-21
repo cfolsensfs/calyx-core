@@ -14,7 +14,7 @@ Short names for the three **Calyx layers** in a project repo. Use full names in 
 
 ## Pin and bundle index
 
-A project checks out a **git tag** inside `.calyx/core`, then commits that submodule pointer in the project repo. The recommended tag today is **`v1.2.0`**.
+A project checks out a **git tag** inside `.calyx/core`, then commits that submodule pointer in the project repo. The recommended tag today is **`v1.3.0`**.
 
 `manifest.yaml` → `version` is a different number. It is a monotonic **bundle index** (today **`1.7.9`**) so a sync tool can see that paths or behavior moved. The tag does not change when the index does, and the index is not a tag you check out. Cutting a new recommended pin is a separate human release. See [releasing.md](releasing.md).
 

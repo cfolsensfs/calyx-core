@@ -23,7 +23,7 @@ This is the inventory that used to lead the README. Nothing here was removed fro
 | **Agent roles / org lift / taxonomy prompts** | **`tooling/calyx-install-agent-roles.sh`** → **`.calyx/AGENT_ROLES.md`**; **`prompts/org-lift-cadence.txt`**, **`prompts/promote-cpl-to-col.txt`**, **`prompts/librarian-taxonomy-sync.txt`**; **`prompts/README.md`** |
 | **Code quality defaults (new repos)** | Scaffold **`templates/app-scaffold/`** — **`.editorconfig`**, **`.prettierrc.json`**, **`.prettierignore`**; norms in **`AGENTS.md`** / **`docs-GIT.md`** |
 | **Machine index** | `manifest.yaml` |
-| **Cutting releases** | **`docs/releasing.md`** — maintainers, tags (**`v1.2.0`** current), pre-flight checklist |
+| **Cutting releases** | **`docs/releasing.md`** — maintainers, tags (**`v1.3.0`** current), pre-flight checklist |
 | **GitHub** | **`docs/github-repository-setup.md`** — visibility, description, releases, traffic |
 | **Changelog** | **`CHANGELOG.md`** |
 | **License** | **`LICENSE`** (MIT) |

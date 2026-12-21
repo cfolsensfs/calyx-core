@@ -1,10 +1,28 @@
 # Changelog
 
-All notable changes to this bundle are documented here. The **Git tag** (e.g. **`v1.2.0`**) is what consumer repos should pin in `.calyx/core`. The **`manifest.yaml` -> `version`** field is a monotonic bundle index for drift tooling and may differ from the tag.
+All notable changes to this bundle are documented here. The **Git tag** (e.g. **`v1.3.0`**) is what consumer repos should pin in `.calyx/core`. The **`manifest.yaml` -> `version`** field is a monotonic bundle index for drift tooling and may differ from the tag.
+
+## v1.3.0 — 2026-12-21
+
+**Recommended pin for new projects.** Replaces **v1.2.0** (2026-11-04). Bundle index **1.7.9** in `manifest.yaml`. Constitution **v1** and the `.calyx/` mounts are unchanged.
+
+The demo is on the pin. A newcomer can see the learning payoff in two minutes without a Cursor session, then adopt capture the same way as before.
+
+- **`tooling/calyx-demo.sh`** — offline Redis walkthrough. Opens the generated UI. **`make demo-sample`** refreshes the committed page.
+- **`demo/index.html`** — six-stage browser walkthrough. **`.github/workflows/pages.yml`** publishes `demo/`. Hosted at the repository Pages URL when the source is **GitHub Actions**.
+- Canvas **`canvases/calyx-flow-demo.canvas.tsx`** starts on Problem and shows artifact excerpts inline for all six stages.
+- **`tooling/calyx-feedback-loop.sh --base <ref>`** — classify commits on a clean tree.
+- **`tooling/calyx-publish-reports.sh`** — journal, report card, dashboard, best practice, UI, and sweep in one `calyx/record` commit. A repeat with the same inputs does not commit.
+- UI table cells render bold, inline code, and relative links after HTML escaping. Scheme URLs stay text.
+- README leads with the walkthrough. The deliverables table moved to **`docs/deliverables.md`**. **`docs/README.md`** groups the docs. CI runs unit tests, `bash -n`, and shellcheck.
+
+**Adopt:** `cd .calyx/core && git fetch && git checkout v1.3.0`, then from the project root `bash .calyx/core/tooling/calyx-setup-capture.sh` and `bash .calyx/core/tooling/calyx-verify-capture.sh`. Commit the submodule pointer in the project repo. Record an ADR in the project if a new rhythm becomes theirs.
+
+This release does not rewrite existing ADR Decision text, backfill skipped weeks, score people, promote a project corpus into `.calyx/org/`, or change the constitution mounts.
 
 ## 1.7.9 (manifest) — Demo, onboarding, one report commit
 
-The recommended git tag stays **`v1.2.0`**. This index bump is not a new pin.
+Ships in **`v1.3.0`**.
 
 - **`tooling/calyx-demo.sh`** — offline Redis walkthrough. Opens the generated UI. **`make demo-sample`** refreshes the committed page.
 - **`demo/index.html`** — six-stage browser walkthrough. **`.github/workflows/pages.yml`** publishes `demo/`.
@@ -15,7 +33,7 @@ The recommended git tag stays **`v1.2.0`**. This index bump is not a new pin.
 
 ## v1.2.0 — 2026-11-04
 
-**Recommended pin for new projects.** Replaces **v1.1.0** (2026-05-02). Bundle index **1.7.8** in `manifest.yaml`. Constitution **v1** and the `.calyx/` mounts are unchanged.
+Replaced by **v1.3.0** as the recommended pin. Bundle index **1.7.8** in `manifest.yaml`. Constitution **v1** and the `.calyx/` mounts are unchanged.
 
 Memory now outlives the product branch. **`calyx/record`** holds `.calyx/reasoning/` (except `inbox/`), `.calyx/decisions/`, and `.calyx/taxonomy/local-tags.yaml`. The copy runs on commit and on Cursor stop without checking that branch out. New filenames union. A conflicting edit to an existing ADR stays put and becomes a note under `.calyx/reasoning/record-conflicts/`. The note is not a winner.
 
