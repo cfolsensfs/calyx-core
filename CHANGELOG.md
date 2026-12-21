@@ -2,6 +2,17 @@
 
 All notable changes to this bundle are documented here. The **Git tag** (e.g. **`v1.2.0`**) is what consumer repos should pin in `.calyx/core`. The **`manifest.yaml` -> `version`** field is a monotonic bundle index for drift tooling and may differ from the tag.
 
+## 1.7.9 (manifest) — Demo, onboarding, one report commit
+
+The recommended git tag stays **`v1.2.0`**. This index bump is not a new pin.
+
+- **`tooling/calyx-demo.sh`** — offline Redis walkthrough. Opens the generated UI. **`make demo-sample`** refreshes the committed page.
+- **`demo/index.html`** — six-stage browser walkthrough. **`.github/workflows/pages.yml`** publishes `demo/`.
+- **`tooling/calyx-feedback-loop.sh --base <ref>`** — classify commits on a clean tree.
+- **`tooling/calyx-publish-reports.sh`** — journal, report card, dashboard, best practice, UI, and sweep in one `calyx/record` commit. A repeat with the same inputs does not commit.
+- UI table cells render bold, inline code, and links after HTML escaping.
+- README leads with the walkthrough. The deliverables table moved to **`docs/deliverables.md`**. **`docs/README.md`** groups the docs.
+
 ## v1.2.0 — 2026-11-04
 
 **Recommended pin for new projects.** Replaces **v1.1.0** (2026-05-02). Bundle index **1.7.8** in `manifest.yaml`. Constitution **v1** and the `.calyx/` mounts are unchanged.

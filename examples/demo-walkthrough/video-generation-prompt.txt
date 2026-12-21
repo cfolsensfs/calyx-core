@@ -1,0 +1,41 @@
+Create a 75-second animated explainer in a clean, minimal tech style (simple motion graphics or whiteboard — not corporate avatar talking head, not generic stock B-roll).
+
+PRODUCT: Calyx — Git-native organizational intelligence for teams using Cursor and AI-assisted development.
+
+ONE-LINE POSITIONING: Calyx keeps the "why" from AI-assisted work as durable, reviewable artifacts in Git — capture, distill, apply, enforce. Not surveillance. Not transcript dumping.
+
+RUNNING EXAMPLE (use throughout): A team replaces in-process session cache with Redis across API replicas.
+
+STORY ARC — 9 SCENES:
+
+Scene 0 (5s): Problem. AI chat bubble fades. Git commit message only says "fix cache". Text: "Where did the why go?"
+
+Scene 1 (8s): Install. Terminal runs: bash .calyx/core/tooling/calyx-setup-capture.sh. Checkmarks: git post-commit hook, Cursor hooks. Narration: one command wires capture after clone.
+
+Scene 2 (5s): Open repository root in Cursor. Folder tree expands: .calyx/core, .calyx/reasoning, .calyx/decisions, local/chat-log.
+
+Scene 3 (10s): Capture — session. Engineer chats in Cursor about Redis vs Memcached. Lines append to local/chat-log/2026-07-03.md with GITIGNORED badge. Raw trail, short retention.
+
+Scene 4 (8s): Capture — commit. git commit triggers .calyx/reasoning/inbox/auto-20260703-redis.md stub with subject, file list, open questions.
+
+Scene 5 (12s): Distill. Stub + chat log merge. Librarian/distill step produces .calyx/reasoning/2026-07-redis-session-cache.md with options table and dead ends.
+
+Scene 6 (8s): Bind. ADR-0003-redis-session-cache.md ratified. Old ADR-0001 marked superseded. Decisions chain, not silent rewrites.
+
+Scene 7 (10s): Enforce. Code diff on auth/cache. Feedback loop classifies architecture_binding. PR shows required reasoning + ADR links (or explicit override with owner and expiry).
+
+Scene 8 (10s): Actionable output. Three panels: status report (capture on, 2 inbox stubs → distill), EOW report (conflict/trigger), PR with links. Focus on NEXT ACTIONS not people rankings.
+
+Scene 9 (4s): Close. Loop animation: capture → distill → apply → enforce. Text: "Stewardship of reasoning."
+
+VISUAL RULES:
+- Show real folder paths as on-screen labels
+- Automatic steps = green pulse / machine icon
+- Human judgment = edit cursor / approve check
+- gitignored local/chat-log = dotted border
+- versioned .calyx files = solid border + git icon
+- No surveillance imagery, no hype "AI brain"
+
+TONE: Precise, accessible, low hype. Studio/agency audience.
+
+DURATION: 75 seconds total. Also note a 30-second cut using scenes 0,1,4,5,7,9 only.

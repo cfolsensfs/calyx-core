@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calyx — 2026-07-03</title>
+<style>
+  body { margin: 0; font: 16px/1.45 ui-sans-serif, system-ui, sans-serif; color: #1c1c1c; background: #f6f5f2; }
+  header, main { max-width: 52rem; margin: 0 auto; padding: 1.25rem 1.25rem 2rem; }
+  nav a { margin-right: 1rem; }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem; }
+  h2 { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+  h3 { font-size: 1rem; margin: 1.25rem 0 0.35rem; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+  a { color: #0b57d0; }
+  p { margin: 0.4rem 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Calyx</h1>
+  <p>Source is calyx/record.</p>
+  <nav>
+    <a href="#operating">Operating</a>
+    <a href="#learned">Learned</a>
+    <a href="#practice">Best practice</a>
+  </nav>
+</header>
+<main>
+<section id='operating'>
+<h2>Operating</h2>
+<p>Source is calyx/record.</p>
+<p>No earlier sweep is on this source. This page does not backfill one.</p>
+<h3>Current policy</h3>
+<p>Ratified status lines only. A proposed superseder is not current.</p>
+<p>ADR-0003</p>
+<h3>Proposed</h3>
+<table><thead><tr><th>Number</th><th>Token</th><th>Role</th><th>Open days</th><th>Supersedes</th></tr></thead><tbody><tr><td colspan="5">none</td></tr></tbody></table>
+<h3>Historical</h3>
+<table><thead><tr><th>Number</th><th>Token</th><th>Superseded by</th></tr></thead><tbody><tr><td colspan="3">none</td></tr></tbody></table>
+<h3>Illegal status token</h3>
+<table><thead><tr><th>Number</th><th>Token</th><th>Role</th></tr></thead><tbody><tr><td colspan="3">none</td></tr></tbody></table>
+<h3>10th Man</h3>
+<p>not_triggered</p>
+<h3>Artifact counts</h3>
+<table><thead><tr><th>Count</th><th>Value</th></tr></thead><tbody><tr><td>Finished logs</td><td>1</td></tr><tr><td>Unfinished logs</td><td>0</td></tr><tr><td>Current policy</td><td>1</td></tr><tr><td>Proposed</td><td>0</td></tr><tr><td>Illegal status</td><td>0</td></tr></tbody></table>
+<p>These counts are artifacts. This page does not score people.</p>
+<p>Inbox emptiness is not a health signal.</p>
+</section>
+<section id='learned'>
+<h2>Learned</h2>
+<p>Source is calyx/record.</p>
+<p>1 finished. 0 unfinished.</p>
+<h3>2026-07-03 — Replace in-process cache with Redis</h3>
+<p>ADR: ADR-0003</p>
+<table><thead><tr><th>Option</th><th>Verdict</th></tr></thead><tbody><tr><td>Redis (managed)</td><td><strong>Chosen</strong></td></tr><tr><td>Memcached</td><td>Rejected</td></tr><tr><td>In-process only</td><td>Rejected</td></tr></tbody></table>
+<ul><li>Implement Redis with 50ms timeout, fallback to “no cache” (degraded, not wrong). Keys prefixed by service name.</li></ul>
+<h3>Unfinished</h3>
+<p>These logs have no options table. The page names the path and stops.</p>
+<p>none</p>
+</section>
+<section id='practice'>
+<h2>Best practice</h2>
+<p>Source is calyx/record.</p>
+<p>The gate is closed. No pattern is recommended.</p>
+</section>
+</main>
+</body>
+</html>

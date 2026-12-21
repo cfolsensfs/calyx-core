@@ -33,7 +33,7 @@ if [[ "${_parent_count:-0}" -gt 2 ]]; then
 fi
 
 SUBJECT="$(git log -1 --format=%s)"
-if echo "$SUBJECT" | grep -qi '\[calyx skip\]'; then
+if [[ "$(printf '%s' "$SUBJECT" | tr '[:upper:]' '[:lower:]')" == *"[calyx skip]"* ]]; then
   exit 0
 fi
 

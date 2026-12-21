@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calyx in six stages</title>
+<style>
+  body { margin: 0; font: 16px/1.45 ui-sans-serif, system-ui, sans-serif; color: #1c1c1c; background: #f6f5f2; }
+  header, main { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.25rem 2.5rem; }
+  h1 { font-size: 1.6rem; font-weight: 600; margin: 0 0 0.35rem; }
+  h2 { font-size: 1.15rem; margin: 0 0 0.35rem; }
+  p.lede { margin-top: 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; }
+  button { font: inherit; border: 1px solid #ccc; background: #fff; border-radius: 999px; padding: 0.25rem 0.7rem; cursor: pointer; }
+  button[aria-pressed="true"] { background: #1c1c1c; color: #fff; border-color: #1c1c1c; }
+  article { background: #fff; border: 1px solid #e4e2dc; padding: 1rem 1.1rem; }
+  pre { margin: 0.6rem 0 0; white-space: pre-wrap; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  a { color: #0b57d0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Calyx in six stages</h1>
+  <p class="lede">A team replaces an in-process session cache with Redis. The commit message is thin. The reasoning is what the next person can use.</p>
+  <p>Problem → Install → Capture → Distill &amp; bind → Enforce → Actionable.</p>
+</header>
+<main>
+  <nav id="pills"></nav>
+  <article>
+    <h2 id="title"></h2>
+    <p id="detail"></p>
+    <pre id="excerpt"></pre>
+  </article>
+  <p>The generated reading page, including the Learned section, is <a href="sample/index.html#learned">sample/index.html</a>. Regenerate it with <code>make demo-sample</code>. In a checkout, <code>bash tooling/calyx-demo.sh</code> builds the same page and opens it.</p>
+</main>
+<script>
+const stages = [
+  {
+    id: "problem",
+    label: "Problem",
+    detail: "The only durable sentence in git is the commit subject. The rejected options are gone.",
+    excerpt: "fix: use redis for session cache\n\n# That's the whole story in git history — unless Calyx captured the why elsewhere."
+  },
+  {
+    id: "install",
+    label: "Install",
+    detail: "One command wires the git hook and the Cursor hook on this machine.",
+    excerpt: "bash .calyx/core/tooling/calyx-setup-capture.sh\nbash .calyx/core/tooling/calyx-verify-capture.sh"
+  },
+  {
+    id: "capture",
+    label: "Capture",
+    detail: "The chat log is local and gitignored. The inbox stub is the commit asking whether the why is worth keeping.",
+    excerpt: "User: In-process session cache is wrong after deploys. Redis vs Memcached?\n\nAssistant: Ops already runs Redis. DB on the hot path is a dead end for v1.\n\nInbox: feat(api): add Redis session cache with timeout fallback\nOpen questions: Failover if Redis partition? Key namespace per tenant?"
+  },
+  {
+    id: "distill",
+    label: "Distill & bind",
+    detail: "A person or an agent promotes the stub into a reasoning log. The choice that binds later work becomes an ADR.",
+    excerpt: "Redis (managed) — Chosen\nMemcached — Rejected\nIn-process only — Rejected\n\nADR-0003 status: ratified\nSupersedes ADR-0001. Timeout 50ms. On error, degrade to the uncached path."
+  },
+  {
+    id: "enforce",
+    label: "Enforce",
+    detail: "The feedback loop classifies the diff. Architecture-binding work expects a reasoning log and an ADR.",
+    excerpt: "Class: architecture_binding\nMode: guided\nReasoning log: present\nADR: present (ADR-0003, ratified)\n\nThe report names the class and the evidence. It does not score a person."
+  },
+  {
+    id: "action",
+    label: "Actionable",
+    detail: "The Learned section is the verdict a later reader can act on, plus the next three tasks.",
+    excerpt: "Learned\nReplace in-process cache with Redis — finished\nRedis (managed) — Chosen\nMemcached — Rejected\nIn-process only — Rejected\n\nNext\n- Distill remaining inbox stubs\n- Link ADR-0003 in the pull request\n- Run end-of-week governance before Friday review"
+  }
+];
+
+const pills = document.getElementById("pills");
+const title = document.getElementById("title");
+const detail = document.getElementById("detail");
+const excerpt = document.getElementById("excerpt");
+
+function show(id) {
+  const stage = stages.find((item) => item.id === id) || stages[0];
+  title.textContent = stage.label;
+  detail.textContent = stage.detail;
+  excerpt.textContent = stage.excerpt;
+  for (const button of pills.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", button.dataset.id === stage.id ? "true" : "false");
+  }
+}
+
+for (const stage of stages) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.id = stage.id;
+  button.textContent = stage.label;
+  button.addEventListener("click", () => show(stage.id));
+  pills.appendChild(button);
+}
+
+show("problem");
+</script>
+</body>
+</html>

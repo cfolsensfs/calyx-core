@@ -80,7 +80,17 @@ The gate starts closed. Reasoning logs, ADR Decision sections, and monthly diges
 bash .calyx/core/tooling/calyx-ui.sh
 ```
 
-Writes `.calyx/reasoning/reports/ui/index.html` at the git root of the project that pins Calyx. Running it inside this bundle does not open a record. The same file is on `calyx/record`. Three sections: Operating, Learned, and Best practice. Operating is the sweep and the artifact counts. Learned is the journal. Best practice renders “The gate is closed. No pattern is recommended.” until `gate` is `open`, and then only each pattern’s title and path. The file ships in this bundle and is written onto `calyx/record` by the sweep. It does not call the network.
+Writes `.calyx/reasoning/reports/ui/index.html` at the git root of the project that pins Calyx. Running it inside this bundle does not open a record. The same file is on `calyx/record`. Three sections: Operating, Learned, and Best practice. Table cells render bold, inline code, and links. The rest of the page stays plain text. Operating is the sweep and the artifact counts. Learned is the journal. Best practice renders “The gate is closed. No pattern is recommended.” until `gate` is `open`, and then only each pattern’s title and path. The file ships in this bundle and is written onto `calyx/record` by the sweep. It does not call the network.
+
+## One commit for a full report run
+
+Each report script still writes its own commit when you run it alone, and skips the commit when the tree would not change. To refresh the journal, report card, dashboard, best-practice page, UI, and sweep together:
+
+```bash
+bash .calyx/core/tooling/calyx-publish-reports.sh --now 2026-07-03
+```
+
+That stages every page and adds one `calyx: reports` commit. A second run with the same inputs adds nothing. Set `CALYX_RECORD_BATCH_DIR` only if you are calling the scripts yourself and will `flush-batch` once at the end.
 
 ## Catch-up sweep
 
